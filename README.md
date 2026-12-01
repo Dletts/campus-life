@@ -4,7 +4,7 @@ A clickable concept app for **Weaver University**, a fictional liberal-arts scho
 
 ## Run it
 
-Open `index.html` in a browser, or use the Live Server extension in VS Code.
+Open `index.html` in a browser, or use the Live Server extension in VS Code. The app opens on a prototype sign-in screen: any email and password signs you in.
 
 ## Files
 
@@ -25,3 +25,4 @@ Open `index.html` in a browser, or use the Live Server extension in VS Code.
 
 - All people, companies, phone numbers and records are fictional demo content.
 - Each visitor's changes are saved only in their own browser. **Me → Reset demo data** restores the defaults.
+- After changing the CSS or JS, bump the `?v=` number on their links in `index.html` so browsers load the new files.

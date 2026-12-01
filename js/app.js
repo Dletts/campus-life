@@ -909,11 +909,12 @@ function mapSVG(){
 function mapCard(){
   const M=UI.map;
   if(!M.sel){
+    if(M.cardHidden) return `<button type="button" class="mpeek" data-act="mapCardShow" aria-label="Show next class">${ic('book','sm')}Next class</button>`;
     const nc=nextClass();
     if(nc){ const c=nc.c, k=bldgOf(c.room), r=buildingRoute(k); const when=nc.live?'Now':nc.i===0?'Today':nc.i===1?'Tomorrow':WDL[nc.date.getDay()];
-      return `<div class="mcard"><div class="mc-top"><span class="eyebrow">Next class · ${when} ${hm(c.start)}</span><span class="micon">${ic('book','sm')}</span></div><div class="ttl">${c.code} · ${esc(c.title)}</div><div class="small muted">${esc(BLD[k].name)}, room ${c.room.slice(4)} · ${r.min} min walk</div>
+      return `<div class="mcard"><div class="mc-top"><span class="eyebrow">Next class · ${when} ${hm(c.start)}</span><span style="display:flex;gap:6px;align-items:center"><span class="micon">${ic('book','sm')}</span><button type="button" class="icbtn" data-act="mapCardHide" aria-label="Close next class card">${ic('x','sm')}</button></span></div><div class="ttl">${c.code} · ${esc(c.title)}</div><div class="small muted">${esc(BLD[k].name)}, room ${c.room.slice(4)} · ${r.min} min walk</div>
       <div class="mbtns"><button type="button" class="mbtn" data-act="mapPick" data-v="${c.room}">Show room</button><button type="button" class="mbtn pri" data-act="mapPick" data-v="${c.room}" data-dir="1">${ic('nav','sm')}Directions</button></div></div>`; }
-    return `<div class="mcard"><span class="eyebrow">Explore</span><div class="ttl">Tap any building</div><div class="small muted">See hours, rooms and walking directions.</div></div>`;
+    return `<div class="mcard"><div class="mc-top"><span class="eyebrow">Explore</span><button type="button" class="icbtn" data-act="mapCardHide" aria-label="Close">${ic('x','sm')}</button></div><div class="ttl">Tap any building</div><div class="small muted">See hours, rooms and walking directions.</div></div>`;
   }
   const k=M.sel, B=BLD[k], st=bldgOpen(k);
   if(M.dir){ const r=buildingRoute(k); const fl=M.room?+M.room[0]:0;
@@ -1447,6 +1448,8 @@ const ACT = {
   simScan(d){ checkInCode(d.id, S.rsvps[d.id].code); render(); },
   // map
   mapSel(d){ UI.map.q=''; mapSelect(d.id); if(curTop().s!=='map') go('map'); else render(); },
+  mapCardHide(){ UI.map.cardHidden=true; render(); },
+  mapCardShow(){ UI.map.cardHidden=false; render(); },
   mapClose(){ const M=UI.map; M.sel=null; M.room=null; M.dir=false; render(); },
   mapDir(){ mapSelect(UI.map.sel, UI.map.room, true); render(); },
   mapSteps(){ UI.map.steps=!UI.map.steps; render(); },
