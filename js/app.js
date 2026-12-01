@@ -85,6 +85,7 @@ const IC = {
   moon:'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z', pause:'M6 4h4v16H6z M14 4h4v16h-4z',
 };
 const ic = (n, cls='') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]||''}"/></svg>`;
+const BEE = `<svg viewBox="0 0 1024 1024" aria-hidden="true" ><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCC68C"></stop><stop offset="1" stop-color="#BFA566"></stop></linearGradient></defs><rect width="1024" height="1024" fill="url(#g2)"></rect><path d="M470 400 C330 250 170 300 190 400 C205 480 350 480 470 440 Z" fill="#000000" opacity="0.85"></path><path d="M554 400 C694 250 854 300 834 400 C819 480 674 480 554 440 Z" fill="#000000" opacity="0.85"></path><path d="M466 452 C360 470 250 520 285 585 C320 640 420 560 470 480 Z" fill="#000000" opacity="0.6"></path><path d="M558 452 C664 470 774 520 739 585 C704 640 604 560 554 480 Z" fill="#000000" opacity="0.6"></path><path d="M480 250 C455 190 420 160 380 150 M544 250 C569 190 604 160 644 150" fill="none" stroke="#000000" stroke-width="22" stroke-linecap="round"></path><ellipse cx="512" cy="292" rx="64" ry="56" fill="#000000"></ellipse><ellipse cx="512" cy="420" rx="78" ry="80" fill="#000000"></ellipse><path d="M512 500 C600 500 640 590 630 680 C620 770 560 840 512 880 C464 840 404 770 394 680 C384 590 424 500 512 500 Z" fill="#000000"></path><path d="M412 600 C470 625 554 625 612 600 L622 650 C560 676 464 676 402 650 Z" fill="url(#g2)"></path><path d="M406 720 C466 745 558 745 618 720 L604 772 C548 795 476 795 420 772 Z" fill="url(#g2)"></path><ellipse cx="490" cy="282" rx="14" ry="10" fill="#CFB87C" opacity="0.9"></ellipse><ellipse cx="534" cy="282" rx="14" ry="10" fill="#CFB87C" opacity="0.9"></ellipse></svg>`;
 const CREST = (s=32) => `<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4h24v12c0 7-6 11.5-12 13C10 27.5 4 23 4 16z" fill="#CFB87C"/><path d="M4 10.5h24v3.6H4z M4.3 18h23.4c-.3 1.3-.8 2.5-1.5 3.6H5.8c-.7-1.1-1.2-2.3-1.5-3.6z" fill="#000"/><path d="M4 4h24v12c0 7-6 11.5-12 13C10 27.5 4 23 4 16z" fill="none" stroke="#FFFFF2" stroke-opacity=".9" stroke-width="1.3"/></svg>`;
 
 /* ---------- reference data ---------- */
@@ -193,11 +194,11 @@ const FEATURES = [
   [13,'Event RSVP & QR check-in','ticket',1],[14,'Campus map & room finder','map',0],[15,'Dining menus & hours','dining',0],
   [16,'Dining payments','wallet',0],[17,'Library study rooms','library',0],[18,'First-year checklist','checklist',0],
   [19,'Peer tips feed','tips',0],[20,'Counseling & health services','health',0],[21,'Budget & student discounts','budget',0],
-  [22,'Safety alerts & Safe Walk','safety',0],[23,'Home dashboard & notification settings','home',1],[24,'Staff portal','staff-home',1],[25,'Job board','jobs',1],[26,'Alumni networking','alumni',1],
+  [22,'Safety alerts & Safe Walk','safety',0],[23,'Home dashboard & notification settings','home',1],[24,'Staff portal','staff-home',1],[25,'Job board','jobs',1],[26,'Alumni networking','alumni',1],[27,'Sign in screen','login',1],
 ];
 
 /* ---------- state ---------- */
-const KEY='weaver-campuslife-v2';
+const KEY='weaver-campuslife-v3';
 function seed(){
   const now=Date.now();
   const s = {
@@ -219,13 +220,13 @@ function seed(){
     settings:{deadlines:true,classes:true,events:true,clubs:true,chats:true,dining:false,announce:true,safety:true,lead:1440,quiet:false,theme:'system',careers:true},
     dash:{next:true,due:true,announce:true,events:true,dining:true,focus:true,quick:true},
     notifs:[
-      {id:'n1',cat:'announce',title:'Spring registration opens Nov 10',body:'Meet your advisor by Nov 6 to get your registration PIN.',ts:now-26*3600000,read:false},
+      {id:'n1',cat:'announce',title:'Spring registration opens Dec 8',body:'Meet your advisor by Dec 4 to get your registration PIN.',ts:now-26*3600000,read:false},
       {id:'n2',cat:'clubs',title:'Request sent to Cooking Collective',body:'Officers usually reply within two days.',ts:now-30*3600000,read:true},
       {id:'n3',cat:'events',title:'Film Society Double Feature is coming up',body:'Your ticket is in Campus Life. Doors at 8:45 PM.',ts:now-5*3600000,read:false},
     ],
     announcements:[
       {id:'a1',title:'Lantern Walk around Wren Lake this Saturday',body:'Pick up a lantern at the boathouse at 7 PM. Cider and music on the north lawn afterward.',from:'Student Activities',aud:'All students',ts:now-3*3600000,reach:3412},
-      {id:'a2',title:'Spring 2027 registration opens Nov 10',body:'First-years register at 7:00 AM on Tuesday, Nov 10. Meet with your advisor by Nov 6 to get your registration PIN.',from:'Office of the Registrar',aud:'First-years',ts:now-26*3600000,reach:868},
+      {id:'a2',title:'Spring 2027 registration opens Dec 8',body:'First-years register at 7:00 AM on Tuesday, Dec 8. Meet with your advisor by Friday, Dec 4 to get your registration PIN.',from:'Office of the Registrar',aud:'First-years',ts:now-26*3600000,reach:868},
     ],
     alerts:[
       {id:'al1',sev:'advisory',title:'Walkway closed between Corrigan and Ashby',body:'Repaving for the next two weeks. Use the lakeside path; it is lit and patrolled until 2 AM.',ts:now-5*3600000,active:true},
@@ -364,6 +365,7 @@ let pushT, toastT;
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2600); }
 function inQuiet(){ if(!S.settings.quiet) return false; const h=new Date().getHours(); return h>=22 || h<7; }
 function notify(cat, title, body, {banner=true}={}){
+  if(!S.signedIn) banner=false;
   S.notifs.unshift({id:uid(),cat,title,body,ts:Date.now(),read:false});
   const allowed = cat==='safety' || S.settings[cat]!==false;
   if(banner && allowed && (cat==='safety' || !inQuiet())){
@@ -648,14 +650,14 @@ const SAMPLE_SYL=`FYS 100: Cities & Water — Fall 2026
 Professor Owen Marsh · Fenwick 210 · Office hours Wednesdays 3:00–5:00 pm
 
 Schedule and key dates
-Oct 29: Reading response 3 due before class
-Nov 3: Quiz on urban hydrology (in class)
-Midterm exam: Thursday, Nov 5, in class
-Field journal entries due 11/10 by 5 pm
-Thanksgiving break: Nov 25–29, no class
-Nov 19 – Research paper draft due
-Dec 1: Group presentations begin
-Final paper due December 9, 2026 at 11:59 pm`;
+Dec 8: Reading response 4 due before class
+Dec 9: Quiz on urban hydrology (in class)
+Final exam: Thursday, Dec 17, in class
+Field journal entries due 12/10 by 5 pm
+Winter break: Dec 19 – Jan 17, no class
+Dec 11 – Research paper draft due
+Dec 14: Group presentations begin
+Final paper due December 18, 2026 at 11:59 pm`;
 function parseSyllabus(text){
   const MONTHS={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,sept:8,oct:9,nov:10,dec:11};
   const KW=[[/\b(final exam|midterm|exam|test)\b/i,'Exam'],[/\bquiz\b/i,'Quiz'],[/\b(paper|essay|draft|response)\b/i,'Paper'],[/\b(project|presentation|presentations)\b/i,'Project'],[/\b(due|problem set|homework|assignment|lab report|journal)\b/i,'Homework']];
@@ -738,7 +740,7 @@ SCREENS.library = {tab:'classes', title:'Library study rooms', render(){
 /* 18. First-year checklist */
 const CHECK={
   summer:[['s1','Accept your offer and pay the enrollment deposit','May 1','admissions'],['s2','Submit housing preferences','Jun 15'],['s3','Upload health forms and immunizations','Jul 15'],['s4','Take math and language placement exams','Jul 31'],['s5','Upload your Jacket ID photo','Aug 1'],['s6','Register for fall classes at orientation','Aug 14','schedule']],
-  fall:[['f1','Move in and attend Week of Welcome','Aug 21'],['f2','Confirm your meal plan','Sep 4','wallet'],['f3','Add/drop deadline','Sep 4','schedule'],['f4','Meet your academic advisor for your registration PIN','Nov 6'],['f5','Decide on any course withdrawals (last day for a W)','Nov 6','grades'],['f6','Build a spring schedule with backup sections','Nov 8','schedule'],['f7','Register for spring classes at 7:00 AM','Nov 10','schedule'],['f8','Get a free flu shot at the Health Center','Nov 20','health'],['f9','File the 2027–28 FAFSA and CSS Profile (priority)','Dec 1'],['f10','Check out of your residence hall for winter break','Dec 18']],
+  fall:[['f1','Move in and attend Week of Welcome','Aug 21'],['f2','Confirm your meal plan','Sep 4','wallet'],['f3','Add/drop deadline','Sep 4','schedule'],['f4','Meet your academic advisor for your registration PIN','Dec 4'],['f5','Decide on any course withdrawals (last day for a W)','Dec 4','grades'],['f6','Build a spring schedule with backup sections','Dec 7','schedule'],['f7','Register for spring classes at 7:00 AM','Dec 8','schedule'],['f8','Get a free flu shot at the Health Center','Dec 10','health'],['f9','File the 2027–28 FAFSA and CSS Profile (priority)','Dec 11'],['f10','Check out of your residence hall for winter break','Dec 18']],
   spring:[['p1','Return for spring move-in','Jan 17'],['p2','Sophomore housing application','Feb 12'],['p3','Room selection lottery','Mar 19'],['p4','Renew financial aid documents','Apr 15'],['p5','Sign up for summer storage','Apr 23'],['p6','Plan sophomore fall registration','Apr 6','schedule']],
 };
 function checkDate(term, s){ const [mo,da]=s.split(' '); const y=term==='spring'?2027:2026; return new Date(y, MON.indexOf(mo), +da, 23, 59).getTime(); }
@@ -881,7 +883,7 @@ addEventListener('resize',()=>mapVB());
 const pin=(x,y,L,r=10)=>`<g class="mpin" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${r}" style="fill:${L.color}"/><g transform="translate(${-r*.62} ${-r*.62}) scale(${r*.052})"><path d="${IC[L.icon]}"/></g></g>`;
 function mapSVG(){
   const M=UI.map; const sel=M.sel; const ring=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"`;
-  let s=`<svg id="cmap" role="img" aria-label="Map of weaver University campus. Drag to pan." viewBox="0 0 600 800" preserveAspectRatio="xMidYMid meet">
+  let s=`<svg id="cmap" role="img" aria-label="Map of Weaver University campus. Drag to pan." viewBox="0 0 600 800" preserveAspectRatio="xMidYMid meet">
   <defs><pattern id="mgrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" class="mg-line"/></pattern></defs>
   <rect x="-400" y="-400" width="1400" height="1700" class="mg-ground"/><rect x="-400" y="-400" width="1400" height="1700" fill="url(#mgrid)"/>
   <rect x="525" y="672" width="150" height="160" class="mfield"/><path d="M525 752h150 M600 672v160" class="mfield-l"/><text x="575" y="716" class="mlbl">REESE</text><text x="575" y="728" class="mlbl">FIELD</text>
@@ -917,8 +919,8 @@ function mapCard(){
   if(M.dir){ const r=buildingRoute(k); const fl=M.room?+M.room[0]:0;
     const steps=r.segs.map((g,i)=>`<li>${i===0?'From Larch Commons, follow':'Turn onto'} ${g.n} for about ${Math.max(10,Math.round(g.d*MPU/10)*10)} m</li>`).join('')+`<li>Arrive at the main entrance of ${esc(B.name)}${M.room&&fl<=B.floors?`, then go to floor ${fl} for room ${M.room}`:''}</li>`;
     const via=r.segs.map(g=>g.n.replace(/^the /,'').replace(/^path around /,'')).map(x=>x[0].toUpperCase()+x.slice(1));
-    return `<div class="mcard"><div class="mc-top"><span class="eyebrow">Walking directions</span><button type="button" class="icbtn" data-act="mapClose" aria-label="Close">${ic('x','sm')}</button></div><div class="ttl">${r.min} min to ${esc(B.name)}${M.room?`, room ${M.room}`:''}</div><div class="small muted">${r.m} m${via.length?` · via ${via.join(' → ')}`:' · right next to you'}</div>${M.steps?`<ol class="msteps">${steps}</ol>`:''}
-    <div class="mbtns"><button type="button" class="mbtn" data-act="mapDirEnd">End</button><button type="button" class="mbtn pri" data-act="mapSteps" aria-expanded="${!!M.steps}">${ic('list','sm')}${M.steps?'Hide steps':'Steps'}</button></div></div>`;
+    return `<div class="mcard"><div class="mc-top"><span class="eyebrow">Walking directions</span><button type="button" class="icbtn" data-act="mapDirEnd" aria-label="Exit directions">${ic('x','sm')}</button></div><div class="ttl">${r.min} min to ${esc(B.name)}${M.room?`, room ${M.room}`:''}</div><div class="small muted">${r.m} m${via.length?` · via ${via.join(' → ')}`:' · right next to you'}</div>${M.steps?`<ol class="msteps">${steps}</ol>`:''}
+    <div class="mbtns"><button type="button" class="mbtn" data-act="mapDirEnd">${ic('x','sm')}Exit</button><button type="button" class="mbtn pri" data-act="mapSteps" aria-expanded="${!!M.steps}">${ic('list','sm')}${M.steps?'Hide steps':'Steps'}</button></div></div>`;
   }
   const fl=M.room?+M.room[0]:0;
   return `<div class="mcard"><div class="mc-top"><span class="eyebrow">Building details · ${k}</span><span style="display:flex;gap:6px;align-items:center"><span class="micon">${ic('bldg','sm')}</span><button type="button" class="icbtn" data-act="mapClose" aria-label="Close">${ic('x','sm')}</button></span></div>
@@ -1280,7 +1282,7 @@ SCREENS.me = {root:true, tab:'me', title:'Me', render(){
   <div class="card"><div class="sec-h"><span class="eyebrow">Interests</span><span class="tiny muted">Used for matching and event picks</span></div><div style="display:flex;flex-wrap:wrap;gap:6px">${INTEREST_POOL.concat(M.interests.filter(i=>!INTEREST_POOL.includes(i))).map(i=>`<button type="button" class="chip ${M.interests.includes(i)?'on':''}" data-act="interest" data-v="${esc(i)}" aria-pressed="${M.interests.includes(i)}">${esc(i)}</button>`).join('')}</div>
   <form data-form="interest" style="display:flex;gap:8px"><input id="int-new" name="i" class="input" placeholder="Add your own" maxlength="24"><button class="btn sec" type="submit">Add</button></form></div>
   <div class="card"><div class="sec-h"><span class="eyebrow">Appearance</span><span class="tiny muted">${(S.settings.theme||'system')==='system'?`Following your device (${isDark()?'dark':'light'})`:''}</span></div><div class="seg" role="tablist">${[['system','System'],['light','Light'],['dark','Dark']].map(([v,l])=>`<button type="button" role="tab" aria-selected="${(S.settings.theme||'system')===v}" class="${(S.settings.theme||'system')===v?'on':''}" data-act="theme" data-v="${v}">${ic(v==='light'?'sun':v==='dark'?'moon':'sliders','sm')} ${l}</button>`).join('')}</div></div>
-  <div class="list">${row({icon:'bell',t:'Notification settings',s:'Categories, reminders, quiet hours',go:'notif-settings'})}${row({icon:'sliders',t:'Customize home',s:'Choose your dashboard cards',go:'dash-edit'})}${row({icon:'grid',t:'All features',s:'Everything in this prototype',go:'features'})}${row({icon:'swap',t:'Switch to staff portal',s:'Post announcements and events, approve requests',act:'staffOn',box:'brick'})}</div>
+  <div class="list">${row({icon:'bell',t:'Notification settings',s:'Categories, reminders, quiet hours',go:'notif-settings'})}${row({icon:'sliders',t:'Customize home',s:'Choose your dashboard cards',go:'dash-edit'})}${row({icon:'grid',t:'All features',s:'Everything in this prototype',go:'features'})}${row({icon:'swap',t:'Switch to staff portal',s:'Post announcements and events, approve requests',act:'staffOn',box:'brick'})}${row({icon:'door',t:'Sign out',s:S.account?esc(S.account):'Signed in as Avery',act:'signOut'})}</div>
   <button type="button" class="btn ghost" data-act="reset">Reset demo data</button></div>`;
 }};
 SCREENS.features = {tab:'me', title:'All features', render(){
@@ -1326,8 +1328,8 @@ function header(def, t){
   const title = typeof def.title==='function' ? def.title(t.p||{}) : def.title;
   const bell = S.staff ? '' : `<button type="button" class="hbtn" data-go="notifs" aria-label="Notifications">${ic('bell')}<span id="bellbadge" class="badge-dot" ${unread()?'':'hidden'}>${unread()}</span></button>`;
   const dk=isDark(); const themeBtn=`<button type="button" class="hbtn" data-act="themeFlip" aria-label="Switch to ${dk?'light':'dark'} mode">${ic(dk?'sun':'moon')}</button>`;
-  if(t.s==='map') return `<div class="hdr-in"><button type="button" class="hbtn" data-back aria-label="Back">${ic('left')}</button><span class="brand">${CREST(28)}<span><b>Campus Life</b><small>weaver University</small></span></span>${bell}</div>`;
-  if(t.s==='home') return `<div class="hdr-in"><span class="brand">${CREST(30)}<span><b>Campus Life</b><small>weaver University</small></span></span>${themeBtn}${bell}</div>`;
+  if(t.s==='map') return `<div class="hdr-in"><button type="button" class="hbtn" data-back aria-label="Back">${ic('left')}</button><span class="brand">${CREST(28)}<span><b>Campus Life</b><small>Weaver University</small></span></span>${bell}</div>`;
+  if(t.s==='home') return `<div class="hdr-in"><span class="brand">${CREST(30)}<span><b>Campus Life</b><small>Weaver University</small></span></span>${themeBtn}${bell}</div>`;
   return `<div class="hdr-in ${S.staff?'staff':''}">${root?'':`<button type="button" class="hbtn" data-back aria-label="Back">${ic('left')}</button>`}<span class="htitle">${esc(title)}</span>${S.staff?'<span class="staff-flag">Staff</span>':''}${bell}</div>`;
 }
 function tabbar(def){
@@ -1351,6 +1353,25 @@ function applyTheme(){ const t=S.settings.theme||'system'; const r=document.docu
   if(t==='system'){ if(HOST_THEME) r.setAttribute('data-theme',HOST_THEME); else r.removeAttribute('data-theme'); } else r.setAttribute('data-theme',t); }
 if(darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change',()=>{ if((S.settings.theme||'system')==='system') render({keep:true}); });
 
+
+/* Sign in */
+function loginView(){
+  return `<div class="login"><div class="login-top"><svg class="login-stripes" viewBox="0 0 390 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 L390 0 L390 14 L0 44 Z" fill="#CFB87C" opacity=".22"/><path d="M0 64 L390 34 L390 48 L0 78 Z" fill="#CFB87C" opacity=".12"/></svg>
+  <span class="login-icon">${BEE}</span><h1>Campus Life</h1><p>Your whole campus, one app.</p></div>
+  <form class="login-sheet" data-form="login" novalidate>
+  <div class="field"><span class="flabel">School</span><button type="button" class="login-school" data-act="schoolPick">${CREST(28)}<span class="nm">Weaver University</span><span class="linkbtn">Change</span></button></div>
+  <div class="field"><label for="login-email">School email</label><input id="login-email" name="email" type="email" class="input" autocomplete="username" placeholder="you@school.edu" value="${esc(S.account||'')}"></div>
+  <div class="field"><div class="sec-h"><label for="login-pw">Password</label><button type="button" class="linkbtn" data-act="forgotPw">Forgot password?</button></div>
+  <div class="pw"><input id="login-pw" name="pw" type="password" class="input" autocomplete="current-password" placeholder="Password"><button type="button" class="pw-tog" data-act="pwToggle" aria-label="Show password">Show</button></div></div>
+  <p class="login-err" id="login-err" role="alert" hidden></p>
+  <button class="btn block login-btn" type="submit">Sign in</button>
+  <div class="login-or"><span></span>or<span></span></div>
+  <button type="button" class="btn sec block" data-act="sso">${ic('shield','sm')}Continue with school sign-in</button>
+  <p class="small muted login-foot">New student? <button type="button" class="linkbtn" data-act="newStudent">Get started</button></p>
+  <p class="tiny muted" style="text-align:center">Prototype: any email and password signs you in.</p></form></div>`;
+}
+function signIn(email){ S.signedIn=true; S.account=email; S.staff=false; stack=[{s:'home'}]; render(); $('#screen').scrollTop=0; toast(`Signed in as ${email}`); }
+
 /* ---------- render ---------- */
 function render(opts={}){
   const t=curTop(); const def=SCREENS[t.s]||SCREENS.home;
@@ -1359,6 +1380,8 @@ function render(opts={}){
   try{ if(fid && ae.selectionStart!=null) sel=[ae.selectionStart, ae.selectionEnd]; }catch(e){}
   const vals={}; if(opts.keep) scr.querySelectorAll('input[id],textarea[id],select[id]').forEach(el=>{ if(el.type!=='checkbox'&&el.type!=='file') vals[el.id]=el.value; });
   applyTheme();
+  if(!S.signedIn){ $('#hdr').hidden=true; $('#tabs').hidden=true; scr.innerHTML=loginView(); scr.scrollTop=0; renderRail(); lastTop=null; save(); return; }
+  $('#hdr').hidden=false; $('#tabs').hidden=false;
   $('#hdr').innerHTML=header(def,t);
   scr.innerHTML=def.render(t.p||{});
   Object.entries(vals).forEach(([id,v])=>{ const el=document.getElementById(id); if(el && el.type!=='checkbox') el.value=v; });
@@ -1461,7 +1484,13 @@ const ACT = {
   vote(d){ const t=S.tips.find(x=>x.id===d.id); if(S.voted[t.id]){ t.votes--; delete S.voted[t.id]; } else { t.votes++; S.voted[t.id]=1; } render(); },
   interest(d){ const i=S.me.interests.indexOf(d.v); if(i>=0) S.me.interests.splice(i,1); else S.me.interests.push(d.v); render(); },
   editProfile(){ UI.editProfile=!UI.editProfile; render(); },
-  feat(d){ if(d.id==='ticket'){ const id=Object.keys(S.rsvps)[0]; if(id){ S.staff=false; stack=[{s:'campus'},{s:'events'},{s:'ticket',p:{id}}]; render(); return; } navTo('events'); return; } navTo(d.id); },
+  feat(d){ if(d.id==='login'){ ACT.signOut(); return; } if(d.id==='ticket'){ const id=Object.keys(S.rsvps)[0]; if(id){ S.staff=false; stack=[{s:'campus'},{s:'events'},{s:'ticket',p:{id}}]; render(); return; } navTo('events'); return; } navTo(d.id); },
+  schoolPick(){ toast('Weaver University is the only school set up in this demo'); },
+  forgotPw(){ toast('A reset link would go to your school email'); },
+  newStudent(){ toast('New students get their sign-in from their school'); },
+  pwToggle(d,el){ const i=$('#login-pw'); const show=i.type==='password'; i.type=show?'text':'password'; el.textContent=show?'Hide':'Show'; el.setAttribute('aria-label',show?'Hide password':'Show password'); },
+  sso(){ signIn('avery.chen@student.weaver.edu'); },
+  signOut(){ S.signedIn=false; S.staff=false; stack=[{s:'home'}]; render(); toast('Signed out'); },
   reset(){ if(UI.confirmReset){ try{ localStorage.removeItem(KEY); }catch(e){} S=seed(); UI.confirmReset=false; stack=[{s:'home'}]; render(); toast('Demo data reset'); } else { UI.confirmReset=true; toast('Tap again to reset all demo data'); setTimeout(()=>UI.confirmReset=false,4000); } },
   // staff
   staffOn(){ S.staff=true; stack=[{s:'staff-home'}]; render(); toast('Staff portal: Dana Whitcomb, Student Activities'); },
@@ -1534,6 +1563,10 @@ const FORM = {
   coffee(f, form){ const id=form.dataset.id, a=ALUM[id]; const first=a.name.split(' ')[0]; S.coffee[id]={status:'Requested',ts:Date.now(),topic:f.get('topic'),fmt:f.get('fmt'),pref:f.get('when'),msg:f.get('msg')};
     stack.pop(); render(); toast(`Request sent to ${first}`);
     setTimeout(()=>{ const c=S.coffee[id]; if(c&&c.status==='Requested'){ c.status='Accepted'; c.when=at(4,17,0); notify('careers',`${first} accepted your coffee chat`,`${fWhen(c.when)} · ${c.fmt}`); if(['alum','alumni'].includes(curTop().s)) render({keep:true}); } },8000); },
+  login(f){ const email=(f.get('email')||'').trim(), pw=f.get('pw')||''; const err=$('#login-err');
+    const msg = !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'Enter your school email, like you@school.edu.' : !pw ? 'Enter your password.' : '';
+    if(msg){ err.textContent=msg; err.hidden=false; (msg.startsWith('Enter your school')?$('#login-email'):$('#login-pw')).focus(); return; }
+    signIn(email); },
   scan(f){ const code=(f.get('code')||'').trim(); if(!code) return; checkInCode(UI.staffEv, code); render(); },
 };
 const REPLIES=['Sounds good to me','Same, I’m still on the second section 😩','Can someone share notes from Tuesday?','I can bring the practice problems','See you there!','Let’s do 7 instead of 6?','Good call. I’ll book a room.'];
